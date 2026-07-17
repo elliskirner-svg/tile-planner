@@ -109,6 +109,29 @@ button {
   font-size: 12px;
 }
 
+.selected-tile-readout {
+  min-width: 150px;
+  border: 1px solid #9fb3aa;
+  background: #eef6f0;
+  padding: 8px 10px;
+}
+
+.selected-tile-readout span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.selected-tile-readout strong {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink);
+  font-size: 16px;
+}
+
 .eyebrow {
   margin-bottom: 3px;
   text-transform: uppercase;
@@ -149,7 +172,9 @@ button {
 
 .wall-tabs button,
 .tool-buttons button,
-.segmented button {
+.mask-list button,
+.wide-action,
+.danger-action {
   min-height: 34px;
   border: 1px solid var(--line);
   background: #f8f4eb;
@@ -160,22 +185,52 @@ button {
 
 .wall-tabs button.active,
 .tool-buttons button.active,
-.segmented button.active {
+.mask-list button.active {
   border-color: #2563eb;
   background: #e9efff;
   color: #1744b4;
   font-weight: 700;
 }
 
-.tool-buttons,
-.segmented {
+.tool-buttons {
   display: flex;
   gap: 8px;
 }
 
-.segmented button {
-  flex: 1;
+.mask-list {
+  display: grid;
+  gap: 6px;
+}
+
+.mask-list button {
+  text-align: left;
+}
+
+.wide-action {
+  width: 100%;
   text-align: center;
+  font-weight: 700;
+}
+
+.room-action-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.danger-action {
+  border-color: #df9b8f;
+  background: #fff0ed;
+  color: #9d3527;
+  font-weight: 700;
+  text-align: center;
+}
+
+.danger-action:disabled {
+  border-color: var(--line);
+  background: #eee9df;
+  color: #7d8581;
+  cursor: not-allowed;
 }
 
 .two-col {
@@ -185,7 +240,6 @@ button {
 }
 
 .number-field,
-.color-row,
 .check-row {
   display: grid;
   gap: 5px;
@@ -195,12 +249,6 @@ button {
 }
 
 .check-row,
-.color-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .number-field input,
 .text-input {
   width: 100%;
@@ -218,11 +266,10 @@ button:focus-visible {
   outline-offset: 1px;
 }
 
-.color-row input {
-  width: 42px;
-  height: 30px;
-  border: 1px solid var(--line);
-  background: transparent;
+.number-field input:disabled {
+  background: #eee9df;
+  color: #6b746f;
+  cursor: not-allowed;
 }
 
 .wall-stage {
@@ -344,28 +391,6 @@ button:focus-visible {
 
 .metric.bad strong {
   color: #b54735;
-}
-
-.cut-list {
-  display: grid;
-  gap: 6px;
-  max-height: 250px;
-  overflow: auto;
-}
-
-.cut-list div {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  border-bottom: 1px solid var(--line);
-  padding: 7px 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.cut-list strong {
-  color: var(--ink);
-  white-space: nowrap;
 }
 
 @media (max-width: 1120px) {
