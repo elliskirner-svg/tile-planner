@@ -212,10 +212,19 @@ button {
   font-weight: 700;
 }
 
+.secondary-action {
+  background: #fffefa;
+  font-weight: 600;
+}
+
 .room-action-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
+}
+
+.hidden-file-input {
+  display: none;
 }
 
 .danger-action {
@@ -270,6 +279,115 @@ button:focus-visible {
   background: #eee9df;
   color: #6b746f;
   cursor: not-allowed;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: rgba(28, 31, 29, 0.42);
+  padding: 18px;
+}
+
+.mask-dialog {
+  display: grid;
+  gap: 12px;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: #fbf7ef;
+  box-shadow: 0 18px 50px rgba(40, 34, 24, 0.28);
+  padding: 16px;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.dialog-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.dialog-header p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.icon-action {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.mask-drawing-fields {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+  padding: 12px;
+}
+
+.mask-drawing-fields > .number-field {
+  max-width: 220px;
+  justify-self: center;
+}
+
+.mask-drawing-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(130px, 160px) minmax(120px, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.mask-drawing-preview {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  min-height: 118px;
+  border: 2px solid #111111;
+  background: #202322;
+  color: #ffffff;
+  padding: 10px;
+  text-align: center;
+}
+
+.mask-drawing-preview.framed {
+  border-width: 12px;
+  background: #fffefa;
+  color: #111111;
+}
+
+.mask-drawing-preview span {
+  color: #d7e2dd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mask-drawing-preview.framed span {
+  color: #4f5b56;
+}
+
+.mask-drawing-preview strong {
+  font-size: 16px;
+}
+
+.dialog-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 .wall-stage {
@@ -356,6 +474,119 @@ button:focus-visible {
 
 .legend-row .mask {
   background: #111111;
+}
+
+.legend-row .concealed {
+  background: #60a5fa;
+}
+
+.legend-row .assembly {
+  background: #c084fc;
+}
+
+.concealed-base {
+  fill: #60a5fa;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.concealed-edge {
+  stroke: #2563eb;
+  stroke-width: 0.42;
+  pointer-events: none;
+}
+
+.assembly-gap {
+  fill: rgba(192, 132, 252, 0.42);
+  stroke: rgba(147, 51, 234, 0.82);
+  stroke-dasharray: 1 1;
+  pointer-events: none;
+}
+
+.adjusted-boundary {
+  stroke: #9333ea;
+  stroke-width: 0.42;
+  pointer-events: none;
+}
+
+.corner-editor {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: #f8f4eb;
+  padding: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.corner-editor strong {
+  color: var(--ink);
+}
+
+.room-diagram {
+  width: 100%;
+  min-height: 180px;
+  border: 1px solid var(--line);
+  background: #fffefa;
+}
+
+.diagram-wall {
+  stroke: #24312d;
+  stroke-width: 9;
+  stroke-linecap: square;
+}
+
+.diagram-label {
+  fill: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.diagram-active-pointer {
+  fill: var(--blue);
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.vertical-label {
+  writing-mode: vertical-rl;
+}
+
+.installation-order-list {
+  display: grid;
+  gap: 7px;
+}
+
+.installation-order-list > strong {
+  font-size: 12px;
+}
+
+.installation-order-item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border: 1px solid var(--line);
+  background: #f8f4eb;
+  color: var(--ink);
+  padding: 7px 9px;
+  text-align: left;
+}
+
+.installation-order-item span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid #9fb3aa;
+  background: #eef6f0;
+  color: #24543a;
+  font-weight: 700;
+}
+
+.installation-order-item strong {
+  font-size: 13px;
 }
 
 .metric-grid {
